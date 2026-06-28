@@ -741,6 +741,20 @@ class TestFilter:
         assert test_list.render(users=users) == "lennon, edwards, None, ['smith', 'x']"
         assert test_str.render(users=users) == "lennon, edwards, None, "
 
+    def test_map_default_none(self, env):
+        """An explicit ``default=None`` must be used when the attribute is
+        missing, just like any other (falsy) default value. See issue #2165.
+        """
+        env = Environment()
+        none_default = env.from_string(
+            '{{ [{}]|map(attribute="foo", default=none)|list }}'
+        )
+        no_default = env.from_string('{{ [{}]|map(attribute="foo")|list }}')
+        # A missing attribute is replaced by the explicit ``None`` default.
+        assert none_default.render() == "[None]"
+        # Without a default, a missing attribute stays undefined.
+        assert no_default.render() == "[Undefined]"
+
     def test_simple_select(self, env):
         env = Environment()
         tmpl = env.from_string('{{ [1, 2, 3, 4, 5]|select("odd")|join("|") }}')

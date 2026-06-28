@@ -13,6 +13,9 @@ Unreleased
 -   Use modern packaging metadata with ``pyproject.toml`` instead of ``setup.cfg``.
     :pr:`1793`
 -   Use ``flit_core`` instead of ``setuptools`` as build backend.
+-   The ``map`` filter applies an explicit ``default=None`` when an
+    attribute is missing, rather than leaving the value undefined.
+    :issue:`2165`
 
 
 Version 3.1.6
